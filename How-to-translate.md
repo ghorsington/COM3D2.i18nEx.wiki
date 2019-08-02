@@ -34,7 +34,7 @@ log the names of the scripts and translation lines in the console.
 
 Additionally, you can enable live dumping with `DumpUntranslatedLines` config option to automatically write untranslated lines into correct files.  
 
-Finally, you can use [the translation dumper plugin](#extracting-english-translations) to dump all translated and untranslated lines.
+Finally, you can use [the translation dumper plugin](https://github.com/denikson/COM3D2.i18nEx#extracting-english-translations) to dump all translated and untranslated lines.
 
 
 ### UI translations
@@ -56,6 +56,12 @@ The game looks up each term using path-like notation, for example `Config/VR/VR�
 For example the term `Config/VR/VR空間優先` can be found in `i18nEx\<Language>\UI\<unit_name>\Config\VR.csv`.  
 As another example, the term `YotogiSkillName/MP全身洗い` is in `i18nEx\<Language>\UI\<unit_name>\YotogiSkillName.csv`.
 
+#### About using translation units
+
+As menioned eariler, the UI translations are separated in `UI` folder into each separate folder called *translation units*. One reason for that is so you can add or improve in-game translations without modifying existing ones.
+
+When the game runs, i18nEx merges all translation units together, creating a single language source. If multiple translation units have same CSV files, they are merged together. That way you can, for example, add translations for new personality names without editing the UI texts extracted from the game.
+
 ### Layout of the .csv files
 
 Each `.csv` file must have the following header:
@@ -72,8 +78,9 @@ All consecutive rows must have the same columns. The columns have the following 
 * `Japanese` -- the text to show when `Japanese` is set as display language
 * `English` -- the text to show when **your custom language is selected**.
 
-Unfortunately there is no easy way to obtain all the terms directly from the game. As of right now, 
-the best way is to [extract the translations from the English game](#extracting-english-translations).
+Unfortunately there is no easy way to obtain all the terms directly from the game.
+By enabling `VerboseLogging` in `[I2Translations]` section you will be able to get the translation terms that the game uses at the current moment in the current scene.
+However as of right now, the best way is to [extract the translations from the English game](https://github.com/denikson/COM3D2.i18nEx#extracting-english-translations).
 
 ### Texture replacements
 
