@@ -39,22 +39,36 @@ Finally, you can use [the translation dumper plugin](https://github.com/denikson
 
 ### UI translations
 
-UI translations are handled by I2LocalizationManager. With them you can translate some UI elements, like yotogi skills, yotogi commands and 
-subtitles for songs. 
+UI translations are handled by I2LocalizationManager. With them you can translate some UI elements, like yotogi skills, yotogi commands and subtitles for songs. 
 
-In `UI` folders, each **translation unit** must be put into a separate subfolder. For instance, for translating yotogi commands,
-you need to create a subfolder `YotogiCommands`. The names of the translation units do not matter.
+All UI translations are put into `i18nEx/<Language>/UI` folder.  
+Inside the folder, all translations are separated into subfolders called *translation units*. The name of the translation units determine the order in which the UI translations are loaded. Units are loaded in lexicographical order: for instance, the translations in unit with name `0_unit` override the translations in unit `1_unit`.
 
-Inside each translation unit, all translations are separated into categories and terms. Every category is it's own `.csv` file and all terms 
-inside the category are defined in the `.csv` file on each row.  
-The game looks up each term using path-like notation, for example `Config/VR/VR空間優先`. This notation is translated as follows:
+Inside each translation unit, all translations are separated into `.csv` files called *categories*. CSV files are simple [Comma Separated Values](https://fi.wikipedia.org/wiki/CSV) and can be edited either with Notepad or separate tools like LibreOffice Calc.
 
-* The "deepest" part of the term (i.e. the most right item separated by `/`s) is **inside a `.csv` file**
-* The `.csv` file is named after the second deepest part.
-* All other parts of the terms are subfolders.
+Inside each CSV file **the first line must be the following**:
 
-For example the term `Config/VR/VR空間優先` can be found in `i18nEx\<Language>\UI\<unit_name>\Config\VR.csv`.  
-As another example, the term `YotogiSkillName/MP全身洗い` is in `i18nEx\<Language>\UI\<unit_name>\YotogiSkillName.csv`.
+```
+Key,Type,Desc,Japanese,English
+```
+
+Next, every translation is on a separate row following the format:
+
+```
+<Key>,Text,<Description>,<Japanese>,<Translation>
+```
+
+Explanation of each item:
+
+* `<Key>`: the main translation term for the text. In game, each UI element references the translation using a *translation term* in format `<Category>/<Key>` where `<Category>` is the name of the `.csv` file that has the key.
+* `<Description>`: An *optional* description of the term. Not used by the game; only for translators.
+* `<Japanese>`: The text that should be shown when Japanese is selected as the UI language in-game.
+* `<Translation>`: The text that should be shown when the other language is selected as the UI language.
+
+Some examples:
+
+* The translation for term `Config/VR/VR空間優先` is located in `Config.csv` and its key is `VR/VR空間優先`.
+* The translation for term `YotogiSkillName/MP全身洗い` is located in `YotogiSkillName.csv` and its key is `MP全身洗い`.
 
 #### About using translation units
 
